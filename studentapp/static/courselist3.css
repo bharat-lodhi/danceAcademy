@@ -1,0 +1,141 @@
+/* General reset and layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.listbody {
+    height: auto;
+    margin-top: -150px;
+    padding: 0px;
+}
+
+.main-content {
+    margin-top: 50px;
+    align-items: center;
+    margin-left: 30px;
+    margin-right: 30px;
+    padding: 80px 20px 20px;
+    flex-grow: 1;
+}
+
+/* Title styling */
+.student-management h2 {
+    font-size: 24px;
+    color: #333;
+    margin-top: -145px;
+    text-align: center;
+    background-color: aquamarine;
+    font-weight: bolder;
+}
+
+/* Table styling */
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.student-table th,
+.student-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.student-table th {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.student-table td {
+    background-color: #f9f9f9;
+}
+
+.student-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Button styling */
+.student-table button {
+    padding: 5px 10px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.student-table .edit-btn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.student-table .edit-btn:hover {
+    background-color: #45a049;
+}
+
+.student-table .delete-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+.student-table .delete-btn:hover {
+    background-color: #e53935;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 50px 15px; /* Slightly reduce padding on mobile */
+    }
+
+    .student-management h2 {
+        font-size: 20px;
+        margin-top: -120px; /* Adjusted title positioning */
+    }
+
+    /* Table responsiveness */
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .student-table {
+        font-size: 14px; /* Smaller font for mobile */
+    }
+
+    .student-table th, .student-table td {
+        padding: 8px; /* Smaller padding for mobile */
+    }
+
+    /* Adjust the table headers and content on smaller screens */
+    .student-table th {
+        font-size: 16px; /* Ensure headers are a bit smaller */
+    }
+
+    .student-table td {
+        font-size: 14px; /* Ensures text fits well on smaller screens */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* For tablets or medium laptops */
+    .main-content {
+        margin-left: 10px;
+        padding: 60px 30px;
+    }
+
+    .student-management h2 {
+        font-size: 22px;
+    }
+
+    .student-table {
+        font-size: 16px; /* Ensure text is readable on medium screens */
+    }
+
+    .student-table th, .student-table td {
+        padding: 10px;
+    }
+}

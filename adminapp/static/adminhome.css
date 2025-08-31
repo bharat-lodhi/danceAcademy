@@ -1,0 +1,91 @@
+*{
+    margin: 0px;
+    padding:0px;
+}
+
+.admin-message{
+    height: 200px;
+    width: 100%;
+    text-align: center;
+    background: #cefad0;
+    margin-bottom: 50px;
+    margin-top: 10px;
+}
+
+.admin-message h1{
+    padding-top: 70px;
+}
+
+
+#maindiv{
+    height: auto;
+    width: 100%;
+    justify-items: center;
+    /* background: rgb(226, 226, 226); */
+}
+
+.outerdiv{
+    height: auto;
+    width: 100%;
+    margin-bottom: 30px;
+    /* padding-bottom: 40px; */
+}
+
+.gap1{
+    margin-left: 50px;
+    margin-right: 50px;
+    border: 1px solid #868686;
+}
+
+.heading1{
+    height: 50px;
+    width: 100%;
+    background: #29CA8E;
+}
+
+.heading1 p{
+    margin-left: 40px;
+    padding-top: 10px;
+    font-family: 'Times New Roman', Times, serif;
+    color:white;
+    font-size: 24px;
+    font-weight: bolder;
+}
+
+.detailsdiv{
+    height: 150px;
+    width:100%;
+    background:white;
+    display: flex;
+    
+    justify-content: space-evenly;
+}
+
+/* .details{
+    float: left;
+} */
+
+.img1{
+    height: 60px;
+    width: 60px;
+    margin-left: 60px;
+    margin-top: 30px;
+}
+
+.message1{
+    margin-left: 36px;
+}
+
+a{
+    text-decoration: none;
+    font-weight: bolder;
+    /* padding-top: 7px; */
+}
+
+.edit-icon{
+    margin-left: 69px;
+}
+/* 
+.message a{
+    margin-left: -20px;
+} */

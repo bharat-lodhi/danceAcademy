@@ -1,0 +1,104 @@
+
+{% extends "home.html" %}
+{% load static %}
+
+{% block home %}
+{% endblock %}
+
+{% block team %}
+{% endblock %}
+
+{% block courses %}
+{% endblock %}
+
+{% block review %}
+{% endblock %}
+
+
+{% block menu %}
+
+     <!-- MENU -->
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <!-- lOGO TEXT HERE -->
+                    <a href="#" class="navbar-brand">Starlet Dance Academy</a>
+               </div>
+
+               <!-- MENU LINKS -->
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="/adminhome/" class="smoothScroll">Home</a></li>
+                         <!-- <li><a href="#team" class="smoothScroll"></a></li> -->
+                         {% comment %} <li><a href="#Courses" class="smoothScroll">Courses</a></li>
+                         <li><a href="#Students" class="smoothScroll">Students</a></li> {% endcomment %}
+                         <li><a href="/adminhome/upload1/" class="smoothScroll">Event Image</a></li>
+                         {% comment %} <li><a href="#Batches" class="smoothScroll">Batches</a></li>
+                         <li><a href="#Teachers" class="smoothScroll">Teachers</a></li> {% endcomment %}
+                         <li><a href="/adminhome/logout1/" class="smoothScroll">Logout</a></li>
+                    </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                         <li><a href="#"><i class="fa fa-phone"></i> +91 2244 1100</a></li>
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+     {% endblock %}
+
+
+     {% block about %}
+
+     <link rel="stylesheet" href="{% static 'editcourse1.css' %}">
+
+  <div class="main-content">
+    <!-- Student Management Section -->
+    <section class="student-management">
+        <h2>Course List</h2>
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Course Name</th>
+                    <th>Duration</th>
+                    <th>Fees</th>
+                    <th>Course Details</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+              {% for i in res %}
+
+                <tr>
+                    <td>{{ i.courseid }}</td>
+                    <td>{{ i.category }}</td>
+                    <td>{{ i.coursename }}</td>
+                    <td>{{ i.duration }}</td>
+                    <td>{{ i.fees }}</td>
+                    <td>{{ i.coursedetails }}</td>
+                    <td>
+                        <button class="edit-btn"><a href="/adminhome/editcourse2/?courseid={{ i.courseid }}" >Edit</a></button>
+                        <button class="delete-btn"><a href="/adminhome/delcourse/?courseid={{ i.courseid }}">Delete</a></button>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+              </tbody>
+        </table>
+    </section>
+</div>
+
+  {% endblock %}
+
+

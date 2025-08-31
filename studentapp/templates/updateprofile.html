@@ -1,0 +1,127 @@
+{% extends "home.html" %}
+{% load static %}
+
+
+{% block review %}
+{% endblock %}
+
+{% block courses %}
+{% endblock %}
+
+{% block team %}
+{% endblock %}
+
+{% block home %}
+{% endblock %}
+
+
+{% block menu %}
+
+<!-- MENU -->
+<section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+     <div class="container">
+
+          <div class="navbar-header">
+               <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+               </button>
+
+               <!-- lOGO TEXT HERE -->
+               <a href="#" class="navbar-brand">Starlet Dance Academy</a>
+          </div>
+
+          <!-- MENU LINKS -->
+          <div class="collapse navbar-collapse">
+               <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="/studenthome/" class="smoothScroll">Home</a></li>
+                    <li><a href="/studenthome/courselist2/" class="smoothScroll">Course list</a></li>
+                    <li><a href="/studenthome/batchlist2/" class="smoothScroll">Batch list</a></li>
+                    <li><a href="/studenthome/mybatches/" class="smoothScroll">My Batches</a></li>
+                    <li><a href="/studenthome/updateprofile/" class="smoothScroll">Update Profile</a></li>
+          
+                    {% comment %} <li><a href="#" class="smoothScroll">View Profile</a></li> {% endcomment %}
+                    <li><a href="/studenthome/logout1/" class="smoothScroll">Logout</a></li>
+               </ul>
+
+               <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#"><i class="fa fa-phone"></i> +91 2244 1100</a></li>
+               </ul>
+          </div>
+
+     </div>
+</section>
+
+{% endblock %}
+
+
+{% block about %}
+
+<link rel="stylesheet" href="{% static 'addcourse.css' %}">
+<div class="maindiv2">
+
+  <div class="form-container">
+    <h4 align="center" style="background-color: rgb(12, 189, 12);"><span>{{ msg }}</span></h4>
+    <h2>UPDATE PROFILE</h2>
+    <form style="margin-left: 50px;" method="post">
+      {% csrf_token %}
+
+          {% for i in res %}
+          Sno = <input name="sno" value="{{ i.sno }}" readonly style="border:none">
+            <!--  Name -->
+            <div class="form-group">
+              <label for="course-name">Name <span class="required">*</span></label>
+              <input type="text" id="course-name" class="input-field" name="name" value="{{ i.name }}" required>
+            </div>
+      
+            <!--  Mobile Number -->
+            <div class="form-group">
+              <label for="course-name">Mobile Number <span class="required">*</span></label>
+              <input type="number" id="course-name" class="input-field" name="mob" value="{{ i.mob }}" required>
+            </div>
+
+            <!--  Email-id -->
+            <div class="form-group">
+              <label for="course-name">Email-Id<span class="required">*</span></label>
+              <input type="email" id="course-name" class="input-field" name="emailid" value="{{ i.emailid }}" readonly>
+            </div>
+
+            <!--  Password -->
+            <div class="form-group">
+              <label for="course-name">Password<span class="required">*</span></label>
+              <input type="password" id="course-name" class="input-field" name="pwd" value="{{ i.pwd }}" required>
+            </div>
+            
+            <!--  Date of Birth -->
+            <div class="form-group">
+              <label for="course-name">Date of Birth<span class="required">*</span></label>
+               <input type="text" id="course-name" class="input-field" name="dob" value="{{ i.dob }}" required>
+            </div>
+
+            <!-- Select City -->
+             <span>Selected city -  {{ i.city }}</span>
+             <br>
+            <div class="form-group">
+              <label for="course-category">City <span class="required">*</span></label>
+              <select id="course-category" class="input-field"  name="city" required>
+                <option value="0" readonly >select city</option>
+                <option value="indore">Indore</option>
+                <option value="bhopal">Bhopal</option>
+                <option value="dewas">Dewas</option>
+                <option value="ujjain">Ujjain</option>
+              </select>
+            </div>
+
+      <!-- Submit Button -->
+      <p align="center"><button type="submit" class="submit-btn">Update</button></p>
+    {% endfor %}
+    </form>
+
+    <div class="form-footer">
+      <p>Want to go back? <a href="/studenthome/">Return to Dashboard</a></p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+/* Import Google font - Poppins */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.container_adminhome {
+    margin-top: 40px;
+    padding: 10px;
+}
+
+.admin_div1 {
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  margin-bottom: 20px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(45deg, #00ad6c, #29ca8e59);
+  border: 1px solid #ccc;
+  font-size: 2.5rem;
+  border-radius: 5px;
+}
+
+.section {
+  margin-bottom: 20px;
+  background-color: #ccc;
+}
+
+.section h2 {
+  /* font-size: 1.5rem; */
+  color: #ffffff;
+  background-color: #29ca8e;
+  font-weight: bold;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 50px;
+}
+
+.item {
+  background: #f8f9fa;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #161313;
+  margin: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,191 @@
+{% extends "home.html" %}
+{% load static %}
+
+
+{% block review %}
+{% endblock %}
+
+{% block courses %}
+{% endblock %}
+
+{% block team %}
+{% endblock %}
+
+{% block home %}
+{% endblock %}
+
+
+{% block menu %}
+
+<!-- MENU -->
+<section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+     <div class="container">
+
+          <div class="navbar-header">
+               <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+               </button>
+
+               <!-- lOGO TEXT HERE -->
+               <a href="#" class="navbar-brand">Starlet Dance Academy</a>
+          </div>
+
+          <!-- MENU LINKS -->
+          <div class="collapse navbar-collapse">
+               <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="/" class="smoothScroll">Home</a></li>
+                    {% comment %} <li><a href="#team" class="smoothScroll">Teachers</a></li> {% endcomment %}
+                    <li><a href="/courselist1/" class="smoothScroll">Course List</a></li>
+                    <li><a href="/batchlist1/" class="smoothScroll">Batch List</a></li>
+                    <li><a href="/img_dis/" class="smoothScroll">Events</a></li>
+                    <li><a href="/register/" class="smoothScroll">Register</a></li>
+                    <li><a href="/login/" class="smoothScroll">Login</a></li>
+               </ul>
+
+               <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#"><i class="fa fa-phone"></i> +91 2244 1100</a></li>
+               </ul>
+          </div>
+
+     </div>
+</section>
+
+{% endblock %}
+
+
+{% comment %} {% block about %}
+
+<div>
+    <table>
+        <tr>
+            <td>Id</td>
+            <td>Image</td>
+            <td>name</td>
+        </tr>
+        {% for i in files %}
+        <tr>
+            <td>{{ i.sno }}</td>
+            <td>
+                <img src="{{ url }}{{ i.file }}" alt=""style="height:150px ; width:150px;" >
+            </td>
+            <td>{{ i.name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}  {% endcomment %}
+
+
+{% block about %}
+<html>
+    <head>
+         <style>
+            /* Container Styling */
+            .gallery-container {
+                width: 90%;
+                margin: 0 auto;
+                padding: 20px;
+                text-align: center;
+            }
+    
+            /* Gallery Title */
+            .gallery-title {
+                font-size: 2em;
+                margin-bottom: 30px;
+                color: #333;
+            }
+    
+            /* Table Styling */
+            .gallery-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 30px;
+            }
+    
+            .gallery-table th,
+            .gallery-table td {
+                padding: 15px;
+                border: 1px solid #ddd;
+                text-align: center;
+            }
+    
+            /* Header Styling */
+            .gallery-table th {
+                background-color: #4CAF50;
+                color: white;
+            }
+    
+            /* Row Styling */
+            .gallery-item:nth-child(odd) {
+                background-color: #f9f9f9;
+            }
+    
+            .gallery-item:hover {
+                background-color: #e2e2e2;
+            }
+    
+            /* Image Styling */
+            .gallery-image {
+                height: 200px;
+                width: 300px;
+                object-fit: cover;
+                border-radius: 8px;
+            }
+    
+            /* Responsive Styling */
+            @media (max-width: 768px) {
+                .gallery-container {
+                    width: 100%;
+                }
+    
+                .gallery-table {
+                    font-size: 14px;
+                }
+    
+                .gallery-image {
+                    height: 120px;
+                    width: 120px;
+                }
+            }
+    
+            @media (max-width: 480px) {
+                .gallery-table {
+                    font-size: 12px;
+                }
+    
+                .gallery-image {
+                    height: 100px;
+                    width: 100px;
+                }
+            }
+        </style> 
+    </head>
+</html>
+<body>
+    
+
+    <div class="gallery-container">
+        <h1 class="gallery-title">Event Gallery</h1>
+        <table class="gallery-table">
+            <tr>
+                <th>Sno</th>
+                <th>Image</th>
+                <th>Name</th>
+            </tr>
+            {% for i in files %}
+            <tr class="gallery-item">
+                <td>{{ i.sno }}</td>
+                <td>
+                    <img src="{{ url }}{{ i.file }}" alt="Event Image" class="gallery-image">
+                </td>
+                <td>{{ i.name }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+{% endblock %}

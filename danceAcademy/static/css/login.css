@@ -1,0 +1,74 @@
+
+
+#about{
+    height: 650px;
+    width:100%;
+    justify-items: center;
+    margin-bottom: -100px;
+}
+
+
+#info{
+    height: 420px;
+    width: 400px;
+    margin-top: -50px;
+    /* margin-left: 50px; */
+    background: rgba(216, 243, 220, 0.596);
+    /* position: absolute;
+    top: 75px;
+    left: 450px; */
+    border-radius: 6px;
+}
+
+#heading{
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding-top: 20px;
+    font-weight: bolder;
+    color: rgb(22, 21, 21);
+}
+
+.in{
+    width: 70%;
+    height: 30px;
+    border-radius: 4px;
+    margin-left: 55px;
+    font-size: 18px;
+    font-family: 'Times New Roman', Times, serif;
+    /* border:"0.5" rgb(24, 33, 36); */
+    input-security:auto;
+}
+
+.lab{
+    margin-left: 60px;
+    font-weight: bolder;
+    color: rgb(26, 24, 24); 
+}
+
+.submit{
+    margin-left: 55px;
+    text-align: center;
+    width: 71%;
+    height: 33px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(90deg,rgb(31, 120, 204),rgb(115, 185, 115));
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#signin_message{
+    text-align: center;
+}
+
+span.message{
+    color: red;
+    margin-left: 6px;
+}
+
+span.message2{
+    color: rgb(18, 194, 18);
+    /* margin-left: 127px; */
+}
+
+

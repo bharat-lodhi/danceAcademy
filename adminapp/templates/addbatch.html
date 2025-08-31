@@ -1,0 +1,117 @@
+
+{% extends "home.html" %}
+{% load static %}
+
+{% block home %}
+{% endblock %}
+
+{% block team %}
+{% endblock %}
+
+{% block courses %}
+{% endblock %}
+
+{% block review %}
+{% endblock %}
+
+
+{% block menu %}
+
+     <!-- MENU -->
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <!-- lOGO TEXT HERE -->
+                    <a href="#" class="navbar-brand">Starlet Dance Academy</a>
+               </div>
+
+               <!-- MENU LINKS -->
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="/adminhome/" class="smoothScroll">Home</a></li>
+                         <!-- <li><a href="#team" class="smoothScroll"></a></li> -->
+                         {% comment %} <li><a href="#Courses" class="smoothScroll">Courses</a></li> {% endcomment %}
+                         {% comment %} <li><a href="#Students" class="smoothScroll">Students</a></li> {% endcomment %}
+                         <li><a href="/adminhome/upload1/" class="smoothScroll">Event Image</a></li>
+                         {% comment %} <li><a href="#Batches" class="smoothScroll">Batches</a></li> {% endcomment %}
+                         {% comment %} <li><a href="#Teachers" class="smoothScroll">Teachers</a></li> {% endcomment %}
+                         <li><a href="/adminhome/logout1/" class="smoothScroll">Logout</a></li>
+                    </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                         <li><a href="#"><i class="fa fa-phone"></i> +91 2244 1100</a></li>
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+     {% endblock %}
+
+
+  {% block about %}
+
+    <link rel="stylesheet" href="{% static 'addcourse.css' %}">
+  <div class="maindiv2">
+
+    <div class="form-container">
+      <h4 align="center" style="background-color: rgb(12, 189, 12);"><span>{{ msg }}</span></h4>
+      <h2>Batch Entry Form</h2>
+      <form style="margin-left: 50px;" method="post">
+        {% csrf_token %}
+              <!-- Course name -->
+              <div class="form-group">
+                <label for="course-category">Course Name <span class="required">*</span></label>
+                <select id="course-category" class="input-field"   name="courseid"  required>
+                  <option value="0" disabled selected>Select Course</option>
+                  {% for i in res %}
+                  <option value="{{ i.courseid }}">{{ i.coursename }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+        <!-- batch title -->
+        <div class="form-group">
+          <label for="course-name">Batch Title <span class="required">*</span></label>
+          <input type="text" id="course-name" class="input-field" placeholder="Enter Batch Title" name="batchtitle" required>
+        </div>
+
+        <!-- date -->
+        <div class="form-group">
+          <label for="instructor-name">Start Date <span class="required">*</span></label>
+          <input type="date" id="instructor-name" class="input-field" placeholder="Enter date" name="startdate" required>
+        </div>
+
+        <!-- batch time -->
+        <div class="form-group">
+          <label for="instructor-name">Batch Time <span class="required">*</span></label>
+          <input type="text" id="instructor-name" class="input-field" placeholder="Enter batch time" name="batchtime" required>
+        </div>
+
+        <!-- Instructor name -->
+        <div class="form-group">
+          <label for="course-duration">Instructor Name <span class="required">*</span></label>
+          <input type="text" id="course-duration" class="input-field" placeholder="Enter Instructor Name " name="teachername" required>
+        </div>
+
+
+
+
+        <!-- Submit Button -->
+        <p align="center"><button type="submit" class="submit-btn">Add Batch</button></p>
+      </form>
+
+      <div class="form-footer">
+        <p>Want to go back? <a href="/adminhome/">Return to Dashboard</a></p>
+      </div>
+    </div>
+  </div>
+
+  {% endblock %}

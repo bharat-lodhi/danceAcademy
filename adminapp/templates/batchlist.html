@@ -1,0 +1,128 @@
+
+{% extends "home.html" %}
+{% load static %}
+
+{% block home %}
+{% endblock %}
+
+{% block team %}
+{% endblock %}
+
+{% block courses %}
+{% endblock %}
+
+{% block review %}
+{% endblock %}
+
+
+{% block menu %}
+
+     <!-- MENU -->
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <!-- lOGO TEXT HERE -->
+                    <a href="#" class="navbar-brand">Starlet Dance Academy</a>
+               </div>
+
+               <!-- MENU LINKS -->
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="/adminhome/" class="smoothScroll">Home</a></li>
+                         <!-- <li><a href="#team" class="smoothScroll"></a></li> -->
+                         {% comment %} <li><a href="#Courses" class="smoothScroll">Courses</a></li>
+                         <li><a href="#Students" class="smoothScroll">Students</a></li> {% endcomment %}
+                         <li><a href="/adminhome/upload1/" class="smoothScroll">Event Image</a></li>
+                         {% comment %} <li><a href="#Batches" class="smoothScroll">Batches</a></li>
+                         <li><a href="#Teachers" class="smoothScroll">Teachers</a></li> {% endcomment %}
+                         <li><a href="/adminhome/logout1/" class="smoothScroll">Logout</a></li>
+                    </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                         <li><a href="#"><i class="fa fa-phone"></i> +91 2244 1100</a></li>
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+     {% endblock %}
+
+
+
+
+  {% block about %}
+
+  <link rel="stylesheet" href="{% static 'courselist.css' %}">
+
+  <div class="main-content">
+    <!-- Student Management Section -->
+    <section class="student-management">
+        <h2>Batch List</h2>
+        <button class="btn btn-primary" onclick="printlist()" style="float:right">Print</button>
+        <table class="student-table" id="data1">
+            <thead>
+                <tr>
+                    <th>Batch-ID</th>
+                    <th>Title</th>
+                    <th>Start-Date</th>
+                    <th>Teacher-Name</th>
+                    <th>Batch-Time</th>
+                    <th>Status</th>
+                    <th>Course-ID</th>
+                    {% comment %} <th>Action</th> {% endcomment %}
+                </tr>
+            </thead>
+            <tbody>
+              {% for i in res %}
+
+                <tr>
+                    <td>{{ i.batchid }}</td>
+                    <td>{{ i.batchtitle }}</td>
+                    <td>{{ i.startdate }}</td>
+                    <td>{{ i.teachername }}</td>
+                    <td>{{ i.batchtime }}</td>
+                    <td>{{ i.batchstatus }}</td>
+                    <td>{{ i.courseid_id }}</td>
+                    {% comment %} <td>
+                        <button class="edit-btn">Edit</button>
+                        <button class="delete-btn">Delete</button>
+                    </td> {% endcomment %}
+                </tr>
+
+                {% endfor %}
+
+              </tbody>
+        </table>
+    </section>
+
+    <script>
+     // JavaScript function to print the course list table
+     function printlist() {
+         var table = document.getElementById('data1'); // Get the table element
+         var newWindow = window.open('', '', 'height=600,width=800'); // Open a new window
+     
+         newWindow.document.write('<html><head><title>Course List</title>');
+         newWindow.document.write('<link rel="stylesheet" type="text/css" href="{% static 'courselist.css' %}">'); // Include CSS file in the print view
+         newWindow.document.write('</head><body>');
+         newWindow.document.write('<h2 align="center">Batch List</h2>');
+         newWindow.document.write(table.outerHTML); // Add the table to the new window
+         newWindow.document.write('</body></html>');
+         newWindow.document.close(); // Close the document to finish loading
+         newWindow.print(); // Trigger the print dialog
+     }
+     </script>
+
+
+</div>
+
+
+
+  {% endblock %}

@@ -1,0 +1,175 @@
+
+{% extends "home.html" %}
+{% load static %}
+
+{% block home %}
+{% endblock %}
+
+{% block team %}
+{% endblock %}
+
+{% block courses %}
+{% endblock %}
+
+{% block review %}
+{% endblock %}
+
+
+{% block menu %}
+
+<!-- MENU -->
+<section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+     <div class="container">
+
+          <div class="navbar-header">
+               <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+               </button>
+
+               <!-- lOGO TEXT HERE -->
+               <a href="#" class="navbar-brand">Starlet Dance Academy</a>
+          </div>
+
+          <!-- MENU LINKS -->
+          <div class="collapse navbar-collapse">
+               <ul class="nav navbar-nav navbar-nav-first">
+                    <li><a href="/studenthome/" class="smoothScroll">Home</a></li>
+                    <li><a href="/studenthome/courselist2/" class="smoothScroll">Course list</a></li>
+                    <li><a href="/studenthome/batchlist2/" class="smoothScroll">Batch list</a></li>
+                    <li><a href="/studenthome/mybatches/" class="smoothScroll">My Batches</a></li>
+                    <li><a href="/studenthome/updateprofile/" class="smoothScroll">Update Profile</a></li>
+          
+                    {% comment %} <li><a href="#" class="smoothScroll">View Profile</a></li> {% endcomment %}
+                    <li><a href="/studenthome/logout1/" class="smoothScroll">Logout</a></li>
+               </ul>
+
+               <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#"><i class="fa fa-phone"></i> +91 2244 1100</a></li>
+               </ul>
+          </div>
+
+     </div>
+</section>
+
+{% endblock %}
+
+
+{% block about %}
+
+  <link rel="stylesheet" href="{% static 'courselist.css' %}">
+
+  <div class="main-content">
+    <!-- Student Management Section -->
+    <section class="student-management">
+        <h2>Batch List</h2>
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Batch-Title</th>
+                    <th>Admission-Date</th>
+                    <th>Batch-Time</th>
+                   <th>Teacher-Name</th>
+                    {% comment %} <th>Course-ID</th> {% endcomment %}
+                </tr>
+            </thead>
+            <tbody>
+              {% for i in res %}
+
+                <tr>
+                    <td>{{ i.batchtitle }}</td>
+                   
+                    <td>{{ i.admissiondate }}</td>
+                    <td>{{ i.batchtime }}</td>
+                    <td>{{ i.teachername }}</td>
+                    {% comment %} <td>{{ i. }}</td>  {% endcomment %}
+                </tr>
+
+                {% endfor %}
+
+              </tbody>
+        </table>
+    </section>
+</div>
+
+  {% endblock %}
+
+
+
+
+
+
+  {% block footer %}
+  <!-- FOOTER -->
+  <footer id="footer">
+       <div class="container">
+            <div class="row">
+
+                 <div class="col-md-4 col-sm-6">
+                      <div class="footer-info">
+                           <div class="section-title">
+                                <h2>Headquarter</h2>
+                           </div>
+                           <address>
+                                <p>Online Dance Academy Pvt. Ltd.<br> 456 Dance Avenue, MG Road,Bangalore, <br>Karnataka – 560001, India</p>
+                           </address>
+
+                           <ul class="social-icon">
+                                <li><a href="#" class="fa fa-facebook-square" attr="facebook icon"></a></li>
+                                <li><a href="#" class="fa fa-twitter"></a></li>
+                                <li><a href="#" class="fa fa-instagram"></a></li>
+                           </ul>
+
+                           <div class="copyright-text"> 
+                                <p>&copy; 2025 Online Dance Academy,<br>All Rights Reserved. Unauthorized use or reproduction of content is prohibited.</p>
+                                
+                                <!-- <p>Design: TemplateMo</p> -->
+                           </div>
+                      </div>
+                 </div>
+
+                 <div class="col-md-4 col-sm-6">
+                      <div class="footer-info">
+                           <div class="section-title">
+                                <h2>Contact Info</h2>
+                           </div>
+                           <address>
+                                <p>+91 98765 43210,+91 91234 56789</p>
+                                <p><a href="mailto:youremail.co">support@onlinedanceacademy.com</a></p>
+                           </address>
+
+                           <div class="footer_menu">
+                                <h2>Quick Links</h2>
+                                <ul>
+                                     <li><a href="#">Courses</a></li>
+                                     <!-- <li><a href="#"></a></li> -->
+                                     <li><a href="#">Terms & Conditions</a></li>
+                                     <li><a href="#">Refund Policy</a></li>
+                                </ul>
+                           </div>
+                      </div>
+                 </div>
+
+                 <div class="col-md-4 col-sm-12">
+                      <div class="footer-info newsletter-form">
+                           <div class="section-title">
+                                <h2>Newsletter Signup</h2>
+                           </div>
+                           <div>
+                                <div class="form-group">
+                                     <form action="#" method="get">
+                                          <input type="email" class="form-control" placeholder="Enter your email" name="email" id="email" required="">
+                                          <input type="submit" class="form-control" name="submit" id="form-submit" value="Send me">
+                                     </form>
+                                     <span><sup>*</sup> Please note - we do not spam your email.</span>
+                                </div>
+                           </div>
+                      </div>
+                 </div>
+                 
+            </div>
+       </div>
+  </footer>
+
+  {% endblock %}
